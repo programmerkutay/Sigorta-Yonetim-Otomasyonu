@@ -1,0 +1,91 @@
+﻿@{
+	Layout = null;
+}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+         @await Component.InvokeAsync("_DefaultHeadComponentPartial")
+
+<body>
+	<!-- header -->
+	<header class="header-area header-three">
+		@await Component.InvokeAsync("_DefaultHeaderComponentPartial")
+
+		@await Component.InvokeAsync("_DefaultHeaderContactComponentPartial")
+
+		@await Component.InvokeAsync("_DefaultNavbarComponentPartial")
+	</header>
+	<!-- header-end -->
+
+		<!-- offcanvas-area -->
+		@await Component.InvokeAsync("_DefaultMobilMenuComponentPartial")
+		<!-- offcanvas-end -->
+
+	<!-- main-area -->
+	<main>
+
+
+
+		<!-- breadcrumb-area -->
+		@await Component.InvokeAsync("_BlogListBreadCrumbComponentPartial")
+		<!-- breadcrumb-area-end -->
+
+		<!-- inner-blog -->
+		<section class="inner-blog b-details-p pt-120 pb-120">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-8">
+						<div class="blog-details-wrap">
+
+							@await Component.InvokeAsync("_BlogDetailContentComponentPartial", new { id = ViewBag.i })
+
+							@await Component.InvokeAsync("_BlogDetailNextAndPrevPostComponentPartial", new { id = ViewBag.i })
+
+							@await Component.InvokeAsync("_BlogDetailYazarHakkindaComponentPartial", new { id = ViewBag.i })
+
+							@await Component.InvokeAsync("_BlogDetailCommentListComponentPartial", new { id = ViewBag.i })
+
+							@await Html.PartialAsync("~/Views/Blog/AddComment.cshtml")
+														
+						</div>
+					</div>
+					<!-- #right side -->
+
+
+
+					<div class="col-sm-12 col-md-12 col-lg-4">
+						<aside class="sidebar-widget">
+
+							@await Html.PartialAsync("~/Views/Blog/GetBlog.cshtml")
+
+							@await Component.InvokeAsync("_BlogListSosyalMediaComponentPartial")
+
+							@await Component.InvokeAsync("_BlogKategoriComponentPartial")
+
+							@await Component.InvokeAsync("_BlogSon3PostRecentBlogComponentPartial")
+
+							@await Component.InvokeAsync("_BlogListTagComponentPartial")
+
+						</aside>
+					</div>
+					<!-- #right side end -->
+
+				</div>
+			</div>
+		</section>
+		<!-- inner-blog-end -->
+
+		<!-- newslater-area -->
+		@await Html.PartialAsync("~/Views/Default/SubscribeEmail.cshtml")
+		<!-- newslater-aread-end -->
+
+	</main>
+	<!-- main-area-end -->
+
+	<!-- footer -->
+	@await Component.InvokeAsync("_DefaultFooterComponentPartial")
+
+	@await Component.InvokeAsync("_DefaultScriptsComponentPartial")
+	<!-- JS here -->
+</body>
+</html>

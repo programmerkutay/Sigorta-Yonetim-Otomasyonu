@@ -1,0 +1,379 @@
+﻿@{
+    ViewData["Title"] = "SpeakSigortaAnswer";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .studio-container {
+        background: #ffffff;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+        padding: 30px;
+    }
+
+    .chat-header-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+        width: 100%;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex: 1;
+    }
+
+    .studio-title-main {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #1e293b;
+        margin-bottom: 4px;
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    .nav-btn-group {
+        display: flex;
+        background-color: #f1f5f9;
+        padding: 6px;
+        border-radius: 14px;
+        gap: 4px;
+    }
+
+    .nav-btn-item {
+        border: none;
+        background: transparent;
+        color: #64748b;
+        font-weight: 700;
+        padding: 8px 18px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+        .nav-btn-item.active {
+            background-color: #ffffff;
+            color: #6f42c1;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        }
+
+    .custom-textarea {
+        border-radius: 16px;
+        border: 2px solid #e2e8f0;
+        padding: 15px;
+        font-weight: 500;
+        font-size: 1.05rem;
+        transition: all 0.3s ease;
+        background-color: #f8fafc;
+        resize: none;
+    }
+
+        .custom-textarea:focus {
+            border-color: #a370f7;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(163, 112, 247, 0.15);
+        }
+
+    .btn-gradient-audio {
+        background: linear-gradient(45deg, #a370f7, #6f42c1);
+        border: none;
+        color: white;
+        font-weight: 700;
+        padding: 14px 30px;
+        border-radius: 14px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(111, 66, 193, 0.2);
+    }
+
+        .btn-gradient-audio:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(111, 66, 193, 0.35);
+            color: white;
+        }
+
+    .audio-player-card {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 25px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sound-wave {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 30px;
+    }
+
+        .sound-wave span {
+            display: block;
+            width: 3px;
+            height: 100%;
+            background: #a370f7;
+            border-radius: 2px;
+            animation: bounce 1.2s ease-in-out infinite;
+        }
+
+            .sound-wave span:nth-child(2) {
+                animation-delay: 0.2s;
+                height: 60%;
+            }
+
+            .sound-wave span:nth-child(3) {
+                animation-delay: 0.4s;
+                height: 80%;
+            }
+
+            .sound-wave span:nth-child(4) {
+                animation-delay: 0.1s;
+                height: 40%;
+            }
+
+            .sound-wave span:nth-child(5) {
+                animation-delay: 0.3s;
+                height: 100%;
+            }
+
+    .main-audio-player {
+        width: 100%;
+        border-radius: 10px;
+        margin-top: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .mini-audio-player {
+        width: 200px;
+        height: 30px;
+        border-radius: 30px;
+    }
+
+    .loading-overlay {
+        display: none;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .spinner-audio {
+        width: 3.5rem;
+        height: 3.5rem;
+        color: #a370f7;
+    }
+
+    .history-card {
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        overflow: hidden;
+    }
+
+    .btn-delete-audio {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    @@keyframes bounce {
+        0%, 100% {
+            transform: scaleY(0.3);
+        }
+
+        50% {
+            transform: scaleY(1);
+        }
+    }
+</style>
+
+<div class="container-fluid pt-3 pb-5 bg-light">
+    <div class="studio-container">
+
+        <div class="chat-header-panel">
+            <div class="header-left">
+                <div class="p-2 rounded-3 border" style="background: #f3e5f5 !important; border-color: #e1bee7 !important; flex-shrink: 0;">
+                    <i class="bi bi-waveform text-purple fs-3" style="color: #8e24aa;"></i>
+                </div>
+                <div>
+                    <h4 class="studio-title-main">ElevenLabs AI Ses Stüdyosu</h4>
+                    <p class="text-muted small mb-0 d-none d-sm-block">Kurumsal metinlerinizi yapay zeka ses modelleriyle insan doğallığında ses dosyalarına dönüştürün.</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="nav-btn-group shadow-sm">
+                    <a href="/ElevenLabsAI/SpeakSigortaAnswer" class="nav-btn-item active">
+                        <i class="bi bi-file-earmark-text-fill"></i> Metin Stüdyosu
+                    </a>
+                    <a href="/ElevenLabsAI/SpeakSigortaAnswer3" class="nav-btn-item">
+                        <i class="bi bi-chat-dots-fill text-primary"></i> Akıllı Sohbet
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <form method="post" id="audioForm">
+            <div class="mb-4">
+                <label class="form-label fw-bold text-dark"><i class="bi bi-chat-left-text me-1 text-secondary"></i> Seslendirilecek Kurumsal Metin</label>
+                <textarea name="text" class="form-control custom-textarea" rows="5" placeholder="Sese dönüştürmek istediğiniz poliçe onay, bilgilendirme veya zeyil metinlerini buraya giriniz..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gradient-audio w-100" id="submitBtn">
+                <i class="bi bi-mic-fill me-2"></i> Metni Sese Dönüştür
+            </button>
+        </form>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner-border spinner-audio mb-3" role="status">
+                <span class="visually-hidden">Yükleniyor...</span>
+            </div>
+            <h5 class="fw-bold text-dark">Ses Dosyası Oluşturuluyor...</h5>
+            <p class="text-muted small">Yapay zeka ses motoru çıktı üretiyor, lütfen bekleyiniz.</p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger rounded-3 mt-4 fw-bold">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @ViewBag.Error
+            </div>
+        }
+
+        @if (ViewBag.AudioUrl != null)
+        {
+            <div class="mt-5">
+                <div class="audio-player-card">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-play-circle-fill fs-4 text-purple" style="color: #a370f7;"></i>
+                            <h5 class="fw-bold text-dark mb-0">Hazırlanan Ses Analizi</h5>
+                        </div>
+                        <div class="sound-wave">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-3">Sentezleme işlemi başarıyla tamamlandı. Oluşturulan dosyayı aşağıdan dinleyebilirsiniz.</p>
+                    <audio controls class="main-audio-player">
+                        <source src="@ViewBag.AudioUrl" type="audio/mpeg" />
+                        Tarayıcınız audio etiketini desteklemiyor.
+                    </audio>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.PastAudios != null && ViewBag.PastAudios.Count > 0)
+        {
+            <div class="card history-card mt-5">
+                <div class="card-header bg-white py-3 border-bottom d-flex align-items-center gap-2">
+                    <i class="bi bi-folder-symlink-fill text-purple" style="color: #6f42c1;"></i>
+                    <h5 class="fw-bold text-dark mb-0">Sunucu Üzerindeki Seslendirme Kayıtları</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" id="audioFilesTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4" style="width: 45%;">Dosya Adı / Kimliği</th>
+                                    <th class="text-center" style="width: 35%;">Oynatıcı</th>
+                                    <th class="pe-4 text-end" style="width: 20%;">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var audioUrl in ViewBag.PastAudios)
+                                {
+                                    <tr>
+                                        <td class="ps-4 fw-bold text-dark" style="font-size: 0.9rem; word-break: break-all;">
+                                            <i class="bi bi-file-music-fill me-2 text-purple" style="color: #a370f7;"></i>
+                                            @System.IO.Path.GetFileName(audioUrl)
+                                        </td>
+                                        <td class="text-center">
+                                            <audio controls class="mini-audio-player">
+                                                <source src="@audioUrl" type="audio/mpeg" />
+                                            </audio>
+                                        </td>
+                                        <td class="pe-4 text-end">
+                                            <button type="button" class="btn btn-outline-danger btn-delete-audio" onclick="deleteAudioEntry(this, '@audioUrl')">
+                                                <i class="bi bi-trash3-fill me-1"></i> Sil
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('audioForm');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+
+    if(form) {
+        form.addEventListener('submit', () => {
+            form.style.display = 'none';
+            loadingOverlay.style.display = 'block';
+        });
+    }
+
+    function deleteAudioEntry(buttonElement, fileUrl) {
+        if (!confirm("Bu ses kaydını sunucudan kalıcı olarak silmek istediğinize emin misiniz?")) return;
+
+        buttonElement.disabled = true;
+        buttonElement.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>...';
+
+        const formData = new FormData();
+        formData.append("fileUrl", fileUrl);
+
+        fetch("/ElevenLabsAI/DeleteAudioFile", {
+            method: "POST",
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                const row = buttonElement.closest("tr");
+                row.style.transition = "all 0.3s ease";
+                row.style.opacity = "0";
+                setTimeout(() => {
+                    row.remove();
+
+                    const tableBody = document.querySelector("#audioFilesTable tbody");
+                    if (tableBody && tableBody.children.length === 0) {
+                        const historyCard = document.querySelector(".history-card");
+                        if (historyCard) historyCard.remove();
+                    }
+                }, 300);
+            } else {
+                alert(data.message);
+                buttonElement.disabled = false;
+                buttonElement.innerHTML = '<i class="bi bi-trash3-fill me-1"></i> Sil';
+            }
+        })
+        .catch(() => {
+            alert("Sunucu ile iletişim kurulurken bir hata meydana geldi.");
+            buttonElement.disabled = false;
+            buttonElement.innerHTML = '<i class="bi bi-trash3-fill me-1"></i> Sil';
+        });
+    }
+</script>

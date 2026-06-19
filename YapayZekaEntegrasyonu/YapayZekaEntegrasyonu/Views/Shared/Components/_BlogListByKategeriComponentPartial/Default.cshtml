@@ -1,0 +1,44 @@
+﻿@model List<Makale>
+
+<div class="col-lg-8">
+
+	@foreach (var item in Model)
+	{
+		<div class="bsingle__post mb-50">
+			<div class="bsingle__post-thumb">
+				<img src="@item.KapakImageUrl" alt="">
+			</div>
+			<div class="bsingle__content">
+				<div class="meta-info">
+					<ul>
+						<li><i class="fal fa-user"></i>@item.AppUser?.Ad @item.AppUser?.Soyad</li>
+						<li><i class="fal fa-calendar-alt"></i>@item.OlusturmaTarihi.ToString("dd MMMM yyyy")</li>
+						<li><i class="fal fa-automobile"></i>Kategori: @item.Kategori?.KategoriName</li>
+						<li><i class="fal fa-comment"></i>0 Yorum</li>
+					</ul>
+				</div>
+				<h2>
+					<a href="/Blog/BlogDetail/@item.MakaleId">
+						@item.Baslik
+					</a>
+				</h2>
+
+				<p>
+					@if (!string.IsNullOrEmpty(item.Icerik))
+					{
+						@(item.Icerik.Length > 300 ? item.Icerik.Substring(0, 300) + "..." : item.Icerik)
+					}
+					else
+					{
+						<span>İçerik bulunmuyor.</span>
+					}
+				</p>
+
+				<div class="blog__btn">
+					<a href="/Blog/BlogDetail/@item.MakaleId" class="btn">Devamını Oku</a>
+				</div>
+			</div>
+		</div>
+	}
+
+</div>

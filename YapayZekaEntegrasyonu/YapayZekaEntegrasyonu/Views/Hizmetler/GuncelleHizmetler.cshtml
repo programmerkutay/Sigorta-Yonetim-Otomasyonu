@@ -1,0 +1,35 @@
+﻿@model Hizmetler
+@{
+	ViewData["Title"] = "GuncelleHizmetler";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="card">
+	<div class="card-body">
+		<div class="d-flex align-items-center">
+			<h5 class="mb-0">Hizmet Güncelleme</h5>
+		</div>
+		<form method="post">
+
+			<input type="hidden" asp-for="HizmetlerId"/>
+
+			<label>Başlık</label>
+			<input type="text" asp-for="Baslik" class="form-control" />
+			<br>
+
+			<label>Açıklama</label>
+			<input type="text" asp-for="Aciklama" class="form-control" />
+			<br>
+
+			<label>Görsel URL</label>
+			<input type="text" asp-for="Image" class="form-control" />
+			<br>
+
+			<label>Icon URL</label>
+			<input type="text" asp-for="IconUrl" class="form-control" />
+			<br>
+
+			<button class="btn btn-success">Hizmeti Kaydet</button>
+		</form>
+	</div>
+</div>

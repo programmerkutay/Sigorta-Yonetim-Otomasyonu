@@ -1,0 +1,30 @@
+﻿@model OdemePlanlari
+@{
+    ViewData["Title"] = "OdemePlanlariList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex align-items-center">
+            <h5 class="mb-0">Yeni Plan Fiyatı Girişi</h5>
+            <form class="ms-auto position-relative">
+                <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-search"></i></div>
+                <input class="form-control ps-5" type="text" placeholder="search">
+            </form>
+        </div>
+        <form method="post">
+
+            <label>Başlık</label>
+            <input type="text" asp-for="Baslik" class="form-control" />
+            <br>
+
+            <label>Fiyat</label>
+            <input type="text" asp-for="Odeme" class="form-control" />
+            <br>
+
+
+            <button class="btn btn-primary">Odeme Planını Kaydet</button>
+        </form>
+    </div>
+</div>

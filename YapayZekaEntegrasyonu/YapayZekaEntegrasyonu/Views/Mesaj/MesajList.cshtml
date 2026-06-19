@@ -1,0 +1,190 @@
+﻿@model List<Mesaj>
+
+@{
+	ViewData["Title"] = "Mesaj Listesi";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+	int count = 0;
+}
+
+<style>
+	.priority-border-high {
+		border-left: 5px solid #dc3545 !important;
+	}
+
+	.priority-border-medium {
+		border-left: 5px solid #ffc107 !important;
+	}
+	.priority-border-low {
+		border-left: 5px solid #198754 !important;
+	}
+	.table-hover tbody tr {
+		transition: background-color 0.15s ease-in-out;
+	}
+
+		.table-hover tbody tr:hover {
+			background-color: rgba(0, 123, 255, 0.04) !important;
+		}
+
+	.badge-premium {
+		font-size: 0.78rem;
+		font-weight: 600;
+		padding: 0.5em 0.85em;
+		letter-spacing: 0.3px;
+		display: inline-block;
+	}
+</style>
+
+<div class="card shadow-sm border-0 rounded-4">
+	<div class="card-body p-4">
+		<div class="d-flex align-items-center mb-3">
+			<div>
+				<h5 class="mb-0 fw-bold text-primary"><i class="bi bi-cpu-fill me-2"></i>AI Destekli Mesaj Yönetimi</h5>
+				<small class="text-muted">Gelen kutusu yapay zeka tarafından otomatik analiz edilmektedir.</small>
+			</div>
+		</div>
+
+		<div class="table-responsive">
+			<table class="table table-hover align-middle border-0">
+				<thead class="table-dark">
+					<tr>
+						<th>#</th>
+						<th>Ad Soyad</th>
+						<th>Konu</th>
+						<th>E-Mail</th>
+						<th>Gönderi Tarihi</th>
+						<th>AI Kategori</th>
+						<th>AI Öncelik</th>
+						<th>Durum</th>
+						<th class="text-center">İşlemler</th>
+					</tr>
+				</thead>
+				<tbody>
+
+					@foreach (var item in Model)
+					{
+						count++;
+						string rowClass = "";
+						if (item.OncelikPriority == "High") rowClass = "priority-border-high";
+						else if (item.OncelikPriority == "Medium") rowClass = "priority-border-medium";
+						else if (item.OncelikPriority == "Low") rowClass = "priority-border-low";
+
+						<tr class="@rowClass">
+							<td><strong class="text-secondary">@count</strong></td>
+							<td class="fw-semibold text-dark">@item.AdSoyad</td>
+							<td><span class="text-truncate d-inline-block" style="max-width: 150px;">@item.Konu</span></td>
+							<td class="text-muted">@item.Email</td>
+							<td><small class="fw-bold">@item.GonderiTarihi.ToString("dd MMM yyyy")</small></td>
+
+							<td>
+								<span class="badge bg-primary text-white rounded-pill badge-premium shadow-sm" style="background-color: #0d6efd !important; color: #ffffff !important;">
+									<i class="bi bi-tag-fill me-1 text-white"></i>
+									@(string.IsNullOrEmpty(item.AiKategori) ? "Genel Soru" : item.AiKategori)
+								</span>
+							</td>
+
+							<td>
+								@if (item.OncelikPriority == "High")
+								{
+									<span class="badge bg-danger text-white rounded-pill badge-premium shadow-sm">
+										<i class="bi bi-exclamation-triangle-fill me-1"></i> Yüksek
+									</span>
+								}
+								else if (item.OncelikPriority == "Medium")
+								{
+									<span class="badge bg-warning text-dark rounded-pill badge-premium shadow-sm">
+										<i class="bi bi-hourglass-split me-1"></i> Orta
+									</span>
+								}
+								else
+								{
+									<span class="badge bg-success text-white rounded-pill badge-premium shadow-sm">
+										<i class="bi bi-arrow-down-circle-fill me-1"></i> Düşük
+									</span>
+								}
+							</td>
+
+							<td>
+								@if (item.OkunduBilgisi == true)
+								{
+									<button class="btn btn-sm btn-success rounded-pill px-3 shadow-sm status-toggle-btn"
+											id="btn-mesaj-@item.MesajId" data-id="@item.MesajId">
+										<i class="bi bi-envelope-open-fill me-1"></i> Okundu
+									</button>
+								}
+								else
+								{
+									<button class="btn btn-sm btn-danger rounded-pill px-3 shadow-sm status-toggle-btn"
+											id="btn-mesaj-@item.MesajId" data-id="@item.MesajId">
+										<i class="bi bi-envelope-fill me-1"></i> Okunmadı
+									</button>
+								}
+							</td>
+
+							<td>
+								<div class="d-flex justify-content-center gap-2">
+									<a href="#" class="btn btn-sm btn-outline-primary rounded-circle mesaj-ac-btn"
+									   data-bs-toggle="modal" data-bs-target="#mesajDetayModal"
+									   data-adsoyad="@item.AdSoyad"
+									   data-konu="@item.Konu"
+									   data-email="@item.Email"
+									   data-detay="@item.MesajDetay"
+									   data-kategori="@item.AiKategori"
+									   data-oncelik="@item.OncelikPriority"
+									   title="Mesajı Aç">
+										<i class="bi bi-eye-fill"></i>
+									</a>
+									<a href="/Mesaj/GuncelleMesaj/@item.MesajId" class="btn btn-sm btn-outline-warning rounded-circle"><i class="bi bi-pencil-fill"></i></a>
+									<a href="/Mesaj/SilMesaj/@item.MesajId" class="btn btn-sm btn-outline-danger rounded-circle"><i class="bi bi-trash-fill"></i></a>
+								</div>
+							</td>
+						</tr>
+					}
+
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="mesajDetayModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content rounded-4 shadow-lg border-0">
+			<div class="modal-header bg-dark text-white rounded-top-4">
+				<h5 class="modal-title fw-bold"><i class="bi bi-envelope-open-fill me-2"></i>Mesaj Detay Paneli</h5>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+			</div>
+			<div class="modal-body p-4">
+				<div class="row mb-3">
+					<div class="col-6">
+						<label class="small text-muted d-block">Gönderen Kişi:</label>
+						<strong id="modalAdSoyad" class="text-dark fs-6"></strong>
+					</div>
+					<div class="col-6 text-end">
+						<label class="small text-muted d-block">AI Analiz Grubu:</label>
+						<span id="modalKategoriBadge" class="badge bg-primary rounded-pill px-2 py-1 text-white"></span>
+						<span id="modalOncelikBadge" class="badge rounded-pill px-2 py-1 text-white"></span>
+					</div>
+				</div>
+				<div class="mb-3">
+					<label class="small text-muted d-block">E-Mail Adresi:</label>
+					<span id="modalEmail" class="text-secondary fw-semibold"></span>
+				</div>
+				<div class="mb-3">
+					<label class="small text-muted d-block">Mesaj Konusu:</label>
+					<div id="modalKonu" class="fw-bold text-dark bg-light p-2 rounded-3 border"></div>
+				</div>
+				<div class="mb-2">
+					<label class="small text-muted d-block mb-1">Kullanıcı Mesaj Detayı:</label>
+					<div id="modalDetay" class="p-3 bg-light rounded-3 text-dark border border-opacity-50" style="white-space: pre-line; min-height: 120px; font-size:0.95rem;"></div>
+				</div>
+			</div>
+			<div class="modal-footer border-0 bg-light rounded-bottom-4">
+				<button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Kapat</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="~/js/mesaj.js" asp-append-version="true"></script>

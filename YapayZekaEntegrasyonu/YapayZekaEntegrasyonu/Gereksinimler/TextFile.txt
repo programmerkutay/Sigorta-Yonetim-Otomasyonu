@@ -1,0 +1,44 @@
+﻿bi bi-globe2 (Siteyi Ziyaret Et)
+
+bi bi-speedometer2 (Kontrol Paneli / Dashboard)
+
+bi bi-robot (Canlı Yapay Zeka Sohbeti)
+
+bi bi-grid (Kategoriler)
+
+bi bi-file-earmark-text (Makaleler)
+
+bi bi-info-circle (Hakkımızda)
+
+bi bi-ui-checks-grid (Hakkımızda Maddeleri / Öğeleri)
+
+bi bi-telephone (İletişim)
+
+bi bi-envelope (Mesajlar)
+
+bi bi-credit-card (Ödeme Planları)
+
+bi bi-briefcase (Hizmetler)
+
+bi bi-images (Slider / Kaydırıcı)
+
+bi bi-chat-square-quote (Referanslar / Müşteri Yorumları)
+
+bi bi-play-circle (Tanıtım Videosu)
+
+bi bi-gear (Ayarlar)
+
+bi bi-box-arrow-right (Çıkış Yap)
+
+
+thought
+
+
+--------Asp.NetCORE Identity---------
+* kayıt islemleri
+* sifre sifirlama
+* kimlik dogrulama
+* cookie yonetimi
+
+* karma sifre algoritmalari
+* brute force saldirilarina karsi onlem

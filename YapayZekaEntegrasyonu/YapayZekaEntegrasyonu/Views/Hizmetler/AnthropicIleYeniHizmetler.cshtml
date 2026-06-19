@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "AnthropicIleYeniHizmetler";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    var services = ViewBag.services;
+}
+
+<div class="conteiner-mt-5">
+    <h1>Anthropic Claude ile Hizmet Oluşturma</h1>
+    <ul class="list-group mt-3">
+        @if(services!=null)
+        {
+            foreach(var item in services)
+            {
+                <li class="list-group-item">@item</li>
+            }
+        }
+
+        else
+        {
+            <li class="list-group-item text-danger">Claude'dan veri alınamadı: @ViewBag.services</li>
+        }
+    </ul>
+</div>

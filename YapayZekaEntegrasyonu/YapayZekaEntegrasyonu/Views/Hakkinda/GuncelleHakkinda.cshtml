@@ -1,0 +1,187 @@
+﻿@model Hakkinda
+@{
+    ViewData["Title"] = "YeniHakkinda";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .form-studio-container {
+        background: #ffffff;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+        padding: 35px;
+        max-width: 900px;
+        margin: 20px auto;
+    }
+
+    .form-header-panel {
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+
+    .form-title-main {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #1e293b;
+    }
+
+    .custom-input-group {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+        .custom-input-group label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+    .input-with-icon {
+        position: relative;
+    }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .input-with-icon .form-control {
+            padding-left: 45px !important;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            font-weight: 500;
+            font-size: 0.98rem;
+            background-color: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+            .input-with-icon .form-control:focus {
+                border-color: #0d6efd;
+                background-color: #ffffff;
+                box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+            }
+
+    .custom-textarea {
+        border-radius: 12px;
+        border: 2px solid #e2e8f0;
+        padding: 15px;
+        font-weight: 500;
+        font-size: 0.98rem;
+        background-color: #f8fafc;
+        transition: all 0.3s ease;
+        resize: vertical;
+        min-height: 140px;
+    }
+
+        .custom-textarea:focus {
+            border-color: #0d6efd;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+
+    .action-button-group {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 30px;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 20px;
+    }
+
+    .btn-custom-save {
+        background: linear-gradient(45deg, #198754, #20c997);
+        border: none;
+        color: white;
+        font-weight: 700;
+        padding: 12px 28px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(25, 135, 84, 0.2);
+    }
+
+        .btn-custom-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(25, 135, 84, 0.35);
+            color: white;
+        }
+
+    .btn-custom-cancel {
+        background-color: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-weight: 700;
+        padding: 12px 24px;
+        border-radius: 12px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-custom-cancel:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container-fluid pt-3 pb-5 bg-light">
+    <div class="form-studio-container">
+
+        <div class="form-header-panel d-flex align-items-center gap-3">
+            <div class="bg-light p-2 rounded-3 border" style="background: #eef2ff !important; border-color: #e0e7ff !important;">
+                <i class="bi bi-pencil-square text-primary fs-3"></i>
+            </div>
+            <div>
+                <h4 class="form-title-main mb-0">Hakkımızda Metni Düzenleme Masası</h4>
+                <p class="text-muted small mb-0">Web sitesi üzerinde sergilenen kurumsal vizyon, misyon ve hakkımızda verilerini güncelleyin.</p>
+            </div>
+        </div>
+
+        <form method="post">
+            <input type="hidden" asp-for="HakkindaId" />
+
+            <div class="custom-input-group">
+                <label><i class="bi bi-type text-secondary me-1"></i> Sayfa Başlığı</label>
+                <div class="input-with-icon">
+                    <i class="bi bi-bookmark-dash-fill"></i>
+                    <input type="text" asp-for="Baslik" class="form-control" placeholder="Kurumsal başlığı giriniz..." required />
+                </div>
+            </div>
+
+            <div class="custom-input-group">
+                <label><i class="bi bi-image text-secondary me-1"></i> Görsel Medya URL</label>
+                <div class="input-with-icon">
+                    <i class="bi bi-link-45deg"></i>
+                    <input type="text" asp-for="ImageUrl" class="form-control" placeholder="/images/about.png" required />
+                </div>
+            </div>
+
+            <div class="custom-input-group">
+                <label><i class="bi bi-text-paragraph text-secondary me-1"></i> Detaylı Açıklama Metni</label>
+                <textarea asp-for="Aciklama" rows="6" class="form-control custom-textarea" placeholder="Şirket politikaları ve vizyon metnini buraya detaylıca işleyiniz..." required></textarea>
+            </div>
+
+            <div class="action-button-group">
+                <a href="/Hakkinda/HakkindaList" class="btn-custom-cancel">
+                    <i class="bi bi-arrow-left-short fs-5 me-1"></i> Değişiklikleri İptal Et
+                </a>
+                <button type="submit" class="btn btn-custom-save">
+                    <i class="bi bi-check-circle-fill me-2"></i> Hakkımızda Yazısını Güncelle
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

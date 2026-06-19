@@ -1,0 +1,46 @@
+﻿@{
+	ViewData["Title"] = "Index";
+	Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+@await Component.InvokeAsync("_DashboardWidgetsComponentPartial")
+
+
+<div class="row">
+
+	@await Component.InvokeAsync("_DashboardMainChartComponentPartial")
+
+	@await Component.InvokeAsync("_DashboardIkıChartComponentPartial")
+
+</div>
+
+<br>
+
+@await Component.InvokeAsync("_DashboardSubWidgetsComponentPartial")
+
+
+
+<div class="row">
+	@await Component.InvokeAsync("_DashboardPolicyTypesComponentPartial")
+
+	@await Component.InvokeAsync("_DashboardForecastingPoliciesSalesComponentPartial")
+</div>
+
+
+@* @await Component.InvokeAsync("_DashboardSubChartsComponentPartial")
+ *@
+
+<div class="row">
+
+	@await Component.InvokeAsync("_DashboardCommentListComponentPartial")
+
+	@await Component.InvokeAsync("_DashboardAppUserHizliViewComponentPartial")
+
+</div>
+
+
+@await Component.InvokeAsync("_DashboardScriptsComponentPartial")
+
+
+
+

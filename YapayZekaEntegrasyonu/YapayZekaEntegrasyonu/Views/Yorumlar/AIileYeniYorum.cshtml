@@ -1,0 +1,68 @@
+﻿@model List<YapayZekaEntegrasyonu.Entities.Yorumlar>
+
+@{
+    ViewData["Title"] = "AI ile Yeni Yorum";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-dark fw-bold">Google AI Studio ile Müşteri Deneyimleri</h2>
+        <a asp-controller="Yorumlar" asp-action="AIileYeniYorum" class="btn btn-primary shadow-sm">
+            <i class="fas fa-sync-alt"></i> Yeniden Yorum Üret
+        </a>
+    </div>
+
+    <hr />
+
+    <div class="row">
+        @if (Model != null && Model.Count > 0)
+        {
+            foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm border-0 bg-white" style="border-radius: 12px;">
+                        <div class="card-body d-flex flex-column justify-content-between p-4">
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <i class="fas fa-quote-left text-primary fa-2x opacity-50"></i>
+                                    <div class="text-warning small">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="card-text text-secondary font-italic lh-base">
+                                    "@item.YorumDetayi"
+                                </p>
+                            </div>
+
+                            <div class="border-top pt-3 d-flex align-items-center">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px; background-color: #e7f1ff; color: #0d6efd; flex-shrink: 0;">
+                                    <i class="fas fa-user fa-lg"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark">@item.NameSurname</h6>
+                                    <small class="text-muted text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.5px;">@item.BasliklUnvan</small>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-warning text-center p-4">
+                    <i class="fas fa-exclamation-triangle fa-2x mb-2 d-block"></i>
+                    Yorum verileri yüklenemedi veya JSON formatı çözülemedi. Lütfen sayfayı yenileyin.
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css)" />
+
+                

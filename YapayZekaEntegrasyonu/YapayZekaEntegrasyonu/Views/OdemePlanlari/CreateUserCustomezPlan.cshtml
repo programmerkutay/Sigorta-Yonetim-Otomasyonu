@@ -1,0 +1,342 @@
+﻿@model YapayZekaEntegrasyonu.Models.YapayZekaIleRecommendationViewModel
+
+@{
+    ViewData["Title"] = "CreateUserCustomezPlan";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .ai-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: all 0.4s ease;
+        overflow: hidden;
+        position: relative;
+    }
+
+        .ai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #0d6efd, #0dcaf0);
+        }
+
+    .gradient-text-primary {
+        background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800;
+    }
+
+    .gradient-text-secondary {
+        background: linear-gradient(45deg, #6c757d, #adb5bd);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    .custom-badge {
+        background: linear-gradient(45deg, #198754, #20c997);
+        color: white;
+        font-weight: 600;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        box-shadow: 0 4px 12px rgba(25, 135, 84, 0.2);
+        display: inline-block;
+    }
+
+    .analysis-box {
+        background-color: #f8f9fa;
+        border-left: 4px solid #0d6efd;
+        border-radius: 12px;
+        padding: 18px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #343a40;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+        border: none;
+        color: white;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(45deg, #0b5ed7, #0bacce);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+            color: white;
+        }
+
+    .package-box {
+        background: #f1f7ff;
+        border-radius: 14px;
+        padding: 15px;
+        border: 1px dashed #b6d4fe;
+    }
+
+    .btn-custom-panel {
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 10px 20px;
+        border-radius: 12px;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-data-entry {
+        background-color: #ffffff;
+        color: #495057;
+        border: 1px solid #dee2e6;
+        text-decoration: none;
+    }
+
+        .btn-data-entry:hover {
+            background-color: #f8f9fa;
+            color: #212529;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+    .ai-module-title {
+        color: #0d6efd !important;
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        background-color: #e7f1ff;
+        padding: 8px 16px;
+        border-radius: 10px;
+        border: 1px solid #b6d4fe;
+    }
+</style>
+
+<section class="pt-3 pb-5 bg-light mt-4">
+    <div class="container">
+
+        <div class="row align-items-center mb-4">
+            <div class="col-md-7 mb-2 mb-md-0">
+                <div class="ai-module-title">
+                    <i class="bi bi-cpu-fill me-2 text-primary animate-pulse"></i>
+                    <span>Yapay Zeka Destekli Sigorta Modülü</span>
+                </div>
+            </div>
+            <div class="col-md-5 text-md-end">
+                <a href="/OdemePlanlari/OdemePlanlariList" class="btn-custom-panel btn-data-entry">
+                    <i class="bi bi-arrow-left-short fs-5 text-secondary"></i> Ödeme Planları Listesine Dön
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="card border-0 shadow-sm p-4 rounded-4">
+                    <h2 class="mb-2 fw-bold text-dark">Esnek ve Uygun Fiyat Planlarımız</h2>
+                    <p class="text-muted mb-4 fs-6">
+                        Aşağıdaki kısa formu doldurun, AI destekli sigorta asistanımız sizin için en uygun fiyat planını önersin.
+                    </p>
+
+                    <form asp-action="CreateUserCustomezPlan" asp-controller="OdemePlanlari" method="post" id="aiPlanForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Yaş</label>
+                                <input asp-for="Yas" id="txtYas" class="form-control rounded-3" type="number" min="18" required />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Şehir</label>
+                                <input asp-for="Sehir" id="txtSehir" class="form-control rounded-3" placeholder="İstanbul, Ankara..." required />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Meslek</label>
+                                <input asp-for="Occupation" id="txtOccupation" class="form-control rounded-3" placeholder="Yazılım Mühendisi..." required />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Medeni Durum</label>
+                                <select asp-for="MaritalStatus" id="ddlMaritalStatus" class="form-select rounded-3" required>
+                                    <option value="">Seçiniz</option>
+                                    <option>Bekar</option>
+                                    <option>Evli</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Çocuk Sayısı</label>
+                                <input asp-for="CocukSayisi" id="txtCocukSayisi" class="form-control rounded-3" type="number" min="0" value="0" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Seyahat Sıklığı</label>
+                                <select asp-for="SeyahatSikligi" id="ddlSeyahatSikligi" class="form-select rounded-3" required>
+                                    <option value="">Seçiniz</option>
+                                    <option>Yılda 1-2 kez</option>
+                                    <option>Yılda 3-5 kez</option>
+                                    <option>Sık seyahat ediyorum</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Aylık Maksimum Bütçe (TL)</label>
+                                <input asp-for="AylikKazanc" id="txtAylikKazanc" class="form-control rounded-3" type="number" step="0.01" required />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold text-secondary">Teminat Önceliği</label>
+                                <select asp-for="CoveragePriority" id="ddlCoveragePriority" class="form-select rounded-3" required>
+                                    <option value="">Seçiniz</option>
+                                    <option>Sağlık</option>
+                                    <option>Araç</option>
+                                    <option>Seyahat</option>
+                                    <option>Genel Koruma</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 mb-2 form-check ms-3">
+                                <input asp-for="KronikHastalikVarMi" id="chkKronikHastalikVarMi" class="form-check-input" type="checkbox" />
+                                <label class="form-check-label fw-semibold text-dark" for="chkKronikHastalikVarMi">
+                                    Kronik bir hastalığım var
+                                </label>
+                            </div>
+
+                            <div class="col-12 mb-4">
+                                <label class="form-label fw-semibold text-secondary">Kronik Hastalık Detayı (opsiyonel)</label>
+                                <textarea asp-for="KronikHastalikDetayi" id="txtKronikHastalikDetayi" class="form-control rounded-3" rows="2" placeholder="Diyabet, tansiyon vb."></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-gradient px-4 py-2.5 fw-bold rounded-3 w-100">
+                                    <i class="bi bi-cpu-fill me-2"></i>AI ile Bana Uygun Planı Öner
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div id="aiLoading" class="text-center d-none my-5 p-5 bg-white rounded-4 shadow-sm border">
+                    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+                    <h5 class="fw-bold text-dark">AI Derin Analiz Yapıyor...</h5>
+                    <p class="text-muted small mb-0">Risk profiliniz çıkarılıyor ve en optimum plan hazırlanıyor.</p>
+                </div>
+
+                <div id="aiResultCard" class="card ai-card shadow-sm rounded-4 h-100">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+
+                        <div id="initialPlaceholder" class="my-auto text-center p-5">
+                            <div class="mb-3 text-primary" style="font-size: 3.5rem;">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                            <h5 class="card-title mb-2 fw-bold text-dark">AI Tavsiye Otomasyonu</h5>
+                            <p class="text-muted mb-0 small">
+                                Formu doldurup gönderdiğinizde, yapay zeka asistanımızın algoritmik risk analizi ve kişiselleştirilmiş paket önerisi burada canlı olarak listelenecektir.
+                            </p>
+                        </div>
+
+                        <div id="aiResponseContent" class="d-none">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="custom-badge"><i class="bi bi-shield-check me-1"></i> AI ANALİZ SONUCU</span>
+                                <small class="text-muted fw-bold"><i class="bi bi-clock me-1"></i> Canlı Yanıt</small>
+                            </div>
+
+                            <div class="mb-4 package-box">
+                                <label class="small text-muted d-block fw-bold text-uppercase tracking-wider mb-1">
+                                    <i class="bi bi-trophy-fill text-warning me-1"></i> Önerilen En Uygun Birinci Paket:
+                                </label>
+                                <h2 id="resRecommendedPackage" class="gradient-text-primary mb-0 display-6"></h2>
+                            </div>
+
+                            <div class="mb-4 ps-2 border-start border-2 border-secondary border-opacity-20">
+                                <label class="small text-muted d-block fw-bold text-uppercase tracking-wider mb-1">
+                                    <i class="bi bi-award me-1"></i> Alternatif İkinci Paket Önerisi:
+                                </label>
+                                <h5 id="resSecondBestPackage" class="gradient-text-secondary mb-0"></h5>
+                            </div>
+
+                            <div class="mt-4">
+                                <label class="small text-muted d-block fw-bold text-uppercase tracking-wider mb-2">
+                                    <i class="bi bi-clipboard-data me-1"></i> AI Detaylı Risk ve Durum Analizi:
+                                </label>
+                                <p id="resAnalysisText" class="analysis-box mb-0"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#aiPlanForm').on('submit', function (e) {
+            e.preventDefault();
+
+            var formData = {
+                Yas: parseInt($('#txtYas').val()),
+                Sehir: $('#txtSehir').val(),
+                Occupation: $('#txtOccupation').val(),
+                MaritalStatus: $('#ddlMaritalStatus').val(),
+                CocukSayisi: parseInt($('#txtCocukSayisi').val()) || 0,
+                SeyahatSikligi: $('#ddlSeyahatSikligi').val(),
+                AylikKazanc: parseFloat($('#txtAylikKazanc').val()) || 0,
+                CoveragePriority: $('#ddlCoveragePriority').val(),
+                KronikHastalikVarMi: $('#chkKronikHastalikVarMi').is(':checked'),
+                KronikHastalikDetayi: $('#txtKronikHastalikDetayi').val()
+            };
+
+            $('#aiResultCard').addClass('d-none');
+            $('#aiLoading').removeClass('d-none');
+
+            $.ajax({
+                type: 'POST',
+                url: '/OdemePlanlari/CreateUserCustomezPlan',
+                data: formData,
+                success: function (response) {
+                    $('#aiLoading').addClass('d-none');
+                    $('#aiResultCard').removeClass('d-none');
+
+                    if (response.success) {
+                        $('#initialPlaceholder').addClass('d-none');
+                        $('#aiResponseContent').removeClass('d-none');
+
+                        var recPack = response.data.recommendedPackage || response.data.RecommendedPackage;
+                        var secPack = response.data.secondBestPackage || response.data.SecondBestPackage;
+                        var textAnlz = response.data.analysisText || response.data.AnalysisText;
+
+                        $('#resRecommendedPackage').text(recPack);
+                        $('#resSecondBestPackage').text(secPack);
+                        $('#resAnalysisText').html('<i class="bi bi-quote text-primary opacity-50 fs-4 me-1"></i>' + textAnlz);
+                    } else {
+                        alert("Hata cano: " + response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    $('#aiLoading').addClass('d-none');
+                    $('#aiResultCard').removeClass('d-none');
+                    console.log("Hata Detayı: ", xhr.responseText);
+                    alert("Sunucu bağlantısı kurulamadı! Tarayıcıda F12 basıp Console kısmına baksana bi.");
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,246 @@
+﻿@{
+    ViewData["Title"] = "PdfAnalyze";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .dashboard-container {
+        background: #ffffff;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+        padding: 30px;
+    }
+
+    .page-title {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #1e293b;
+    }
+
+    .drop-zone {
+        max-width: 100%;
+        height: 200px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border: 2px dashed #0d6efd;
+        border-radius: 16px;
+        background-color: #f8fafc;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .drop-zone:hover, .drop-zone--over {
+            background-color: #f1f5f9;
+            border-color: #6610f2;
+        }
+
+    .drop-zone__icon {
+        font-size: 3rem;
+        color: #0d6efd;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .btn-gradient-analyze {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        border: none;
+        color: white;
+        font-weight: 700;
+        padding: 12px 30px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+    }
+
+        .btn-gradient-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+            color: white;
+        }
+
+    .result-card {
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+        .result-card .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+    .analysis-output {
+        background-color: #f8fafc;
+        border-left: 4px solid #6610f2;
+        border-radius: 8px;
+        padding: 20px;
+        font-size: 0.98rem;
+        line-height: 1.7;
+        color: #334155;
+        height: 100%;
+    }
+
+    .flex-textarea {
+        flex: 1;
+        min-height: 350px;
+        font-size: 0.85rem;
+        resize: none;
+        width: 100%;
+    }
+
+    .loading-overlay {
+        display: none;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .spinner-ai {
+        width: 3rem;
+        height: 3rem;
+        color: #6610f2;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+</style>
+
+<div class="container-fluid pt-4 pb-5 bg-light">
+    <div class="dashboard-container">
+
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="bg-light p-2 rounded-3 border">
+                <i class="bi bi-file-earmark-pdf-fill text-danger fs-3"></i>
+            </div>
+            <div>
+                <h3 class="page-title mb-1">OpenAI GPT ile Akıllı Poliçe Analizi</h3>
+                <p class="text-muted small mb-0">Yüklediğiniz PDF poliçe metinlerini yapay zeka ile tarar, kapsam içi/dışı maddeleri ve kritik uyarıları saniyeler içinde özetler.</p>
+            </div>
+        </div>
+
+        <form action="/OpenAiIlePoliceAnaliz/PdfAnalyze" method="post" enctype="multipart/form-data" id="pdfForm">
+            <div class="mb-4">
+                <div class="drop-zone" id="dropZone">
+                    <i class="bi bi-cloud-arrow-up-fill drop-zone__icon mb-2"></i>
+                    <span class="fw-bold text-dark fs-5">Poliçe PDF Dosyasını Buraya Sürükleyin veya Tıklayın</span>
+                    <span class="text-muted small mt-1">Sadece .pdf uzantılı poliçe dosyaları desteklenir</span>
+                    <input type="file" name="pdfFile" id="pdfFileInput" accept=".pdf" class="d-none" required />
+                </div>
+                <div id="fileInfo" class="mt-2 text-primary fw-bold small text-center" style="display:none;"></div>
+            </div>
+
+            <button type="submit" class="btn btn-gradient-analyze w-100" id="submitBtn">
+                <i class="bi bi-cpu-fill me-2"></i> Poliçeyi Yapay Zeka ile Analiz Et
+            </button>
+        </form>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner-border spinner-ai mb-3" role="status">
+                <span class="visually-hidden">Yükleniyor...</span>
+            </div>
+            <h5 class="fw-bold text-dark">Yapay Zeka Poliçeyi Okuyor ve Analiz Ediyor...</h5>
+            <p class="text-muted small">Lütfen bekleyiniz, bu işlem poliçe boyutuna göre birkaç saniye sürebilir.</p>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger rounded-3 mt-4 fw-bold">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @ViewBag.Error
+            </div>
+        }
+
+        @if (ViewBag.AnalysisResult != null)
+        {
+            <div class="row mt-5 g-4 d-flex align-items-stretch">
+                <div class="col-12 col-lg-7">
+                    <div class="card result-card">
+                        <div class="card-header bg-white py-3 border-bottom d-flex align-items-center gap-2">
+                            <i class="bi bi-stars text-warning fs-5"></i>
+                            <h5 class="fw-bold text-dark mb-0">OpenAI Analiz Raporu</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="analysis-output">
+                                @Html.Raw(ViewBag.AnalysisResult.ToString().Replace("\n", "<br/>"))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="card result-card">
+                        <div class="card-header bg-white py-3 border-bottom d-flex align-items-center gap-2">
+                            <i class="bi bi-file-text text-secondary fs-5"></i>
+                            <h5 class="fw-bold text-muted mb-0">PDF'den Ayıklanan Ham Metin</h5>
+                        </div>
+                        <div class="card-body">
+                            <textarea class="form-control bg-light border-0 small text-secondary fw-semibold flex-textarea" readonly>@ViewBag.OriginalText</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('pdfFileInput');
+    const fileInfo = document.getElementById('fileInfo');
+    const form = document.getElementById('pdfForm');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            updateFileInfo(fileInput.files[0].name);
+        }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drop-zone--over');
+    });
+
+    ['dragleave', 'dragend'].forEach(type => {
+        dropZone.addEventListener(type, () => {
+            dropZone.classList.remove('drop-zone--over');
+        });
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            updateFileInfo(e.dataTransfer.files[0].name);
+        }
+        dropZone.classList.remove('drop-zone--over');
+    });
+
+    function updateFileInfo(name) {
+        fileInfo.style.display = 'block';
+        fileInfo.innerHTML = `<i class="bi bi-check-circle-fill text-success me-1"></i> Seçilen Dosya: ${name}`;
+    }
+
+    form.addEventListener('submit', () => {
+        form.style.display = 'none';
+        loadingOverlay.style.display = 'block';
+    });
+</script>

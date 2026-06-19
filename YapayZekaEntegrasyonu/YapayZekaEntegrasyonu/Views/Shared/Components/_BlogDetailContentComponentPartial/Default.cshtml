@@ -1,0 +1,17 @@
+﻿@model Makale
+<div class="details__content pb-30">
+	<h2>
+		@Model.Baslik
+	</h2>
+	<div class="meta-info">
+		<ul>
+			<li><i class="fal fa-person-booth"></i> Yazar: @Model.AppUser.Ad @Model.AppUser.Soyad  </li>
+			<li><i class="fal fa-comments"></i>Yorum: @ViewBag.CommentCount</li>
+			<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+			<li><i class="bi bi-bookmark-dash-fill text-primary"></i> Kategori: @Model.Kategori.KategoriName</li>
+			<li><i class="fal fa-calendar-alt"></i> Tarih: @Model.OlusturmaTarihi.ToString("dd-MMM-yyyy") </li>
+		</ul>
+	</div>
+	<p>@Html.Raw(@Model.Icerik)</p>
+</div>

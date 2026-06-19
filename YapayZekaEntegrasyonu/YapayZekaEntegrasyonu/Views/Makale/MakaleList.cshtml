@@ -1,0 +1,379 @@
+﻿@model List<Makale>
+
+@{
+    ViewData["Title"] = "MakaleList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    int count = 0;
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .dashboard-container {
+        background: #ffffff;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+        padding: 30px;
+    }
+
+    .page-title {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #1e293b;
+    }
+
+    .custom-table-container {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #f1f5f9;
+    }
+
+    .epic-table {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        .epic-table thead {
+            background: linear-gradient(45deg, #f8fafc, #f1f5f9);
+        }
+
+        .epic-table th {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.8px;
+            color: #64748b;
+            padding: 16px 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .epic-table td {
+            padding: 16px 20px;
+            color: #475569;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-weight: 500;
+        }
+
+        .epic-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .epic-table tbody tr:hover {
+                background-color: #f8fafc;
+                transform: scale(1.001);
+            }
+
+    .article-title-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        max-width: 320px;
+    }
+
+    .user-badge {
+        background-color: #f8fafc;
+        color: #334155;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        font-size: 0.85rem;
+    }
+
+    .date-badge {
+        color: #64748b;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .category-pill {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 6px;
+        display: inline-block;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .action-btn {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .btn-view-custom {
+        background-color: #e0e7ff;
+        color: #4338ca;
+    }
+
+        .btn-view-custom:hover {
+            background-color: #c7d2fe;
+            color: #3730a3;
+            transform: translateY(-2px);
+        }
+
+    .btn-edit-custom {
+        background-color: #fef9c3;
+        color: #a16207;
+    }
+
+        .btn-edit-custom:hover {
+            background-color: #fef08a;
+            color: #854d0e;
+            transform: translateY(-2px);
+        }
+
+    .btn-delete-custom {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+
+        .btn-delete-custom:hover {
+            background-color: #fecaca;
+            color: #991b1b;
+            transform: translateY(-2px);
+        }
+
+    .btn-custom-panel {
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 12px 26px;
+        border-radius: 14px;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-data-entry {
+        background-color: #ffffff;
+        color: #495057;
+        border: 1px solid #e2e8f0;
+    }
+
+        .btn-data-entry:hover {
+            background-color: #f8fafc;
+            color: #1e293b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+        }
+
+    .btn-ai-magic {
+        background: linear-gradient(45deg, #198754, #20c997);
+        color: #ffffff !important;
+    }
+
+        .btn-ai-magic:hover {
+            background: linear-gradient(45deg, #157347, #15be93);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(25, 135, 84, 0.25);
+        }
+
+    .search-wrapper {
+        position: relative;
+        max-width: 300px;
+    }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+    .search-input {
+        padding-left: 40px !important;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        font-weight: 500;
+    }
+
+    .article-item-icon {
+        color: #0d6efd;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        background-color: #e7f1ff;
+        padding: 6px;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container-fluid pt-4 pb-5 bg-light">
+    <div class="dashboard-container">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <div>
+                <h3 class="page-title mb-1"><i class="bi bi-journal-text text-primary me-2"></i> Makaleler Yönetimi</h3>
+                <p class="text-muted small mb-0">Sitede yayınlanan bilgilendirici makaleler, yazar kadrosu ve kategori dağılımları.</p>
+            </div>
+
+            <div class="search-wrapper">
+                <i class="bi bi-search"></i>
+                <input type="text" id="articleSearchInput" class="form-control search-input" placeholder="Makale başlığı veya yazar ara...">
+            </div>
+        </div>
+
+        <div class="custom-table-container table-responsive mb-4">
+            <table class="table epic-table align-middle">
+                <thead>
+                    <tr>
+                        <th style="width: 70px;" class="text-center">#</th>
+                        <th>Makale Başlığı</th>
+                        <th>Yazar</th>
+                        <th>Oluşturma Tarihi</th>
+                        <th>Sigorta Türü</th>
+                        <th style="width: 80px;" class="text-center">Sitede Gör</th>
+                        <th style="width: 80px;" class="text-center">Güncelle</th>
+                        <th style="width: 80px;" class="text-center">Sil</th>
+                    </tr>
+                </thead>
+                <tbody id="articleTableBody">
+                    @foreach (var item in Model)
+                    {
+                        count++;
+                        string bgColor = "#f8fafc";
+                        string textColor = "#475569";
+                        string kategoriAdi = item.Kategori?.KategoriName?.Trim() ?? "";
+
+                        switch (kategoriAdi)
+                        {
+                            case "Sağlık Sigortası":
+                                bgColor = "#e8f5e9"; textColor = "#2e7d32";
+                                break;
+                            case "Tamamlayıcı Sağlık Sigortası (TSS)":
+                                bgColor = "#e8f8f5"; textColor = "#117a65";
+                                break;
+                            case "Özel Ambulans ve Acil Sağlık Sigortası":
+                                bgColor = "#d4efdf"; textColor = "#196f3d";
+                                break;
+                            case "Trafik Sigortası":
+                                bgColor = "#fffde7"; textColor = "#f57f17";
+                                break;
+                            case "Trafik Kaskosu":
+                                bgColor = "#fef5e7"; textColor = "#b9770e";
+                                break;
+                            case "Konut Sigortası":
+                                bgColor = "#e3f2fd"; textColor = "#1565c0";
+                                break;
+                            case "İşyeri / Ticari Paket Sigortası":
+                                bgColor = "#eaf2f8"; textColor = "#2471a3";
+                                break;
+                            case "DASK Sigortası":
+                                bgColor = "#ffebee"; textColor = "#c62828";
+                                break;
+                            case "Yurtdışı Seyahat Sigortası":
+                                bgColor = "#e0f7fa"; textColor = "#00838f";
+                                break;
+                            case "Hayat / Yaşam Sigortası":
+                                bgColor = "#f4f6f7"; textColor = "#424949";
+                                break;
+                            case "Eğitim Sigortası":
+                                bgColor = "#f3e5f5"; textColor = "#6a1b9a";
+                                break;
+                            case "Ferdi Kaza Sigortası":
+                                bgColor = "#fdf2e9"; textColor = "#a04000";
+                                break;
+                            case "Evcil Hayvan (Pati) Sağlık Sigortası":
+                                bgColor = "#f5eef8"; textColor = "#7d3c98";
+                                break;
+                            case "Mesleki Sorumluluk Sigortası (Doktor, Mühendis, Yazılımcı vb. için)":
+                                bgColor = "#ebdef0"; textColor = "#6c3483";
+                                break;
+                            case "Tarım ve Sera Sigortası (TARSİM)":
+                                bgColor = "#e9f7ef"; textColor = "#1e8449";
+                                break;
+                            case "Alacak Sigortası (Ticari Alacak Riskleri için)":
+                                bgColor = "#eaecee"; textColor = "#2c3e50";
+                                break;
+                            case "Siber Risk ve Güvenlik Sigortası":
+                                bgColor = "#fdedec"; textColor = "#922b21";
+                                break;
+                            case "Üçüncü Şahıs Mali Mesuliyet Sigortası":
+                                bgColor = "#e4f1fe"; textColor = "#1f3a60";
+                                break;
+                        }
+
+                        <tr>
+                            <td class="text-center fw-bold text-secondary">@count</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="article-item-icon">
+                                        <i class="bi bi-file-earmark-richtext"></i>
+                                    </span>
+                                    <span class="fw-bold text-dark article-title-text" title="@item.Baslik">@item.Baslik</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="user-badge">
+                                    <i class="bi bi-person me-1"></i> @item.AppUser?.Ad @item.AppUser?.Soyad
+                                </span>
+                            </td>
+                            <td>
+                                <div class="date-badge">
+                                    <i class="bi bi-calendar3 me-1"></i> @item.OlusturmaTarihi.ToString("dd-MMM-yyyy")
+                                </div>
+                            </td>
+                            <td>
+                                <span class="category-pill" style="background-color: @bgColor; color: @textColor;">
+                                    @item.Kategori?.KategoriName
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a href="/Blog/BlogDetail/@item.MakaleId" class="action-btn btn-view-custom" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Sitede Gör">
+                                    <i class="bi bi-eye-fill"></i>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="/Makale/GuncelleMakale/@item.MakaleId" class="action-btn btn-edit-custom" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Düzenle">
+                                    <i class="bi bi-pencil-fill"></i>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="/Makale/SilMakale/@item.MakaleId" class="action-btn btn-delete-custom" onclick="return confirm('Bu makaleyi silmek istediğinize emin misiniz?')" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Sil">
+                                    <i class="bi bi-trash-fill"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="/Makale/YeniMakale" class="btn-custom-panel btn-data-entry">
+                <i class="bi bi-plus-circle-fill text-primary fs-5"></i> Yeni Makale Girişi
+            </a>
+
+            <a href="/Makale/OpenAiIleYeniMakale" class="btn-custom-panel btn-ai-magic">
+                <i class="bi bi-cpu-fill fs-5 animate-pulse"></i> YZM (Yapay Zeka ile Makale)
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#articleSearchInput").on("keyup", function () {
+            var value = $(this).val().toLowerCase();
+            $("#articleTableBody tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+    });
+</script>

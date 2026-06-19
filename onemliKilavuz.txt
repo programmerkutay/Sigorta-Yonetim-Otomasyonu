@@ -1,0 +1,94 @@
+Proje basinda kurulmasi gereken nu-get paketlerim:
+	
+	*MailKit(4.17.0)
+
+	*Microsoft.AspNetCore.Identity(2.3.1)
+
+	*Microsoft.AspNetCore.Identity.EntityFrameworkCore(9.0.7)
+
+	*Microsoft.EntityFrameworkCore (9.0.11)
+
+	*Microsoft.EntityFrameworkCore.Design (9.0.11)
+
+	*Microsoft.EntityFrameworkCore.SqlServer (9.0.11)
+
+	*Microsoft.EntityFrameworkCore.Tools (.0.11)
+
+	*Microsoft.ML (4.0.2)
+
+	*Microsoft.MLTimeSeries (4.0.2)
+
+	*Microsoft. VisualStudio.Web.CodeGeneration.Design (9.0.1)
+
+	*PdfPig(0.1.12)
+
+
+----------------------------------------------------------------------------------------------------
+Nu-get paketlerini kurarken, projenin daha doğru çalışması için sürümlerine dikkat etmelisiniz.
+----------------------------------------------------------------------------------------------------
+
+
+1.Projeyi ilk açtiginizda Build sekmesinden projeyi Rebuild etmeniz gerekiyor.
+
+
+2. Controller kisminde apikey işlemleri için;
+	
+	Blog.Controller icerisinde Huggingface apiKey, 
+	AppUserController içerisinde Gemini apiKey, (ucretli)
+	DefaultController içerisinde OpenAI apiKey, (Ucretli)
+	ElevenLabsAIController içerisinde ElevenLabs apiKey, (kredi sınirli)
+	HakkimdaMaddeleriController içerisinde GoogleAIStudio apiKey,
+	HakkindaController içerisinde GoogleAIStudio apiKey, (kredi sınırlı)
+	HizmetlerController içerisinde Anthropic apiKey, (kesinlikle ucretli)
+	ImageAiController içerisinde OpenAi apiKey,	
+	MakaleController içerisinde OpenAI apiKey,
+	OdemePlanlariController içerisinde OpenAI apiKey,
+	OpenAiIlePoliceAnalizController içerisinde OpenAI apiKey,
+	YorumlarController içerisinde GoogleAIStudio apiKey'leri bulunmaladır.
+
+
+Aciklama_1: apiKeyleri benim kullandıgim keyler üzerinden deneyebilirsiniz ama bir sure sonra zaman asimina urayacak.
+Aciklama_2: apiKey'ler girilmeden projenin AI entegrasyonları saglikli bir sekilde calismayacaktir.
+
+
+
+3.Sql dosyasına girerek açmak istediğiniz makinede Execute ederek VeriTabanımı entegre edebilirsiniz.
+
+
+4.Build, Apikey, ExecSQL işlemlerinden sonra projenin;
+
+	4.1. Site Arayüzüne / Index'ine gitmek için projeyi Views/Dashboard/Index sayfasından ctrl+shift+w yada https seçili olarak başlatabilirsiniz.
+	
+	4.2. Admin Arayüzüne gitmek için Views/Dashboard/Index sayfasında 4.1 de bulunan adımları takip edebilirsiniz.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+

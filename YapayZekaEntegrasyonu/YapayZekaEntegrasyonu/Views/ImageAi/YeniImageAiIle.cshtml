@@ -1,0 +1,35 @@
+﻿@model string
+@{
+    ViewData["Title"] = "YeniImageAiIle";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex align-items-center">
+            <h5 class="mb-0">Google AI Ile Yeni Görsel Oluşturma</h5>
+            <form class="ms-auto position-relative">
+                <div class="position-absolute top-50 translate-middle-y search-icon px-3"><i class="bi bi-search"></i></div>
+                <input class="form-control ps-5" type="text" placeholder="search">
+            </form>
+        </div>
+
+        <form method="post">
+            <label>Prompt Girişi Yapınız:</label>
+            <input type="text" name="prompt" class="form-control" />
+            <br>
+            <button class="btn btn-primary">Görsel Oluştur</button>
+        </form>
+        @ViewBag.error
+
+        @if (Model != null)
+        {
+            <h3>Oluşturulan Görsel</h3>
+            <img src="@Model" alt="AI Ile Olusturulan Gorsel" style="max-width:512px;" />
+        }
+
+    </div>
+</div>
+
+
+        

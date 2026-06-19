@@ -1,0 +1,67 @@
+﻿@{
+	Layout = null;
+}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+     @await Component.InvokeAsync("_DefaultHeadComponentPartial")
+
+<body>
+
+	<header class="header-area header-three">
+
+		@await Component.InvokeAsync("_DefaultHeaderComponentPartial")
+
+		@await Component.InvokeAsync("_DefaultHeaderContactComponentPartial")
+
+		@await Component.InvokeAsync("_DefaultNavbarComponentPartial")
+
+	</header>
+
+	@await Component.InvokeAsync("_DefaultMobilMenuComponentPartial")
+
+
+	<main>
+
+
+
+		@await Component.InvokeAsync("_BlogListBreadCrumbComponentPartial")
+
+		<section class="inner-blog pt-120 pb-120">
+			<div class="container">
+				<div class="row">
+
+					@*by kategori yeri*@
+					@await Component.InvokeAsync("_BlogListByKategeriComponentPartial", new { id = ViewBag.c })
+
+
+
+
+					<div class="col-sm-12 col-md-12 col-lg-4">
+						<aside class="sidebar-widget">
+
+							@await Html.PartialAsync("~/Views/Blog/GetBlog.cshtml")
+
+							@await Component.InvokeAsync("_BlogListSosyalMediaComponentPartial")
+
+							@await Component.InvokeAsync("_BlogKategoriComponentPartial")
+
+							@await Component.InvokeAsync("_BlogSon3PostRecentBlogComponentPartial")
+
+							@await Component.InvokeAsync("_BlogListTagComponentPartial")
+
+						</aside>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		@await Html.PartialAsync("~/Views/Default/SubscribeEmail.cshtml")
+	</main>
+	@await Component.InvokeAsync("_DefaultFooterComponentPartial")
+
+	@await Component.InvokeAsync("_DefaultScriptsComponentPartial")
+
+</body>
+</html>
